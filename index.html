@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TM ♑</title>
+<style>
+  @font-face {
+    font-family: 'Anton';
+    src: local('Anton');
+  }
+
+  :root {
+    --bg: #15171B;
+    --bg-soft: #1C1F25;
+    --cream: #F2EFE9;
+    --cream-dim: #B8B4AC;
+    --amber: #D98E3C;
+    --teal: #3C6E6E;
+    --line: #2A2D33;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(217, 142, 60, 0.07), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+    color: var(--cream);
+    font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  .sleeve {
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+  }
+
+  /* Tape-label header */
+  .label {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .reel-mark {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .reel-mark::before, .reel-mark::after {
+    content: '';
+    height: 1px;
+    width: 28px;
+    background: var(--line);
+  }
+
+  .title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 64px;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--cream);
+    text-transform: uppercase;
+  }
+
+  .title .glyph {
+    color: var(--amber);
+    font-size: 0.55em;
+    margin-left: 0.1em;
+    display: inline-block;
+    transform: translateY(-0.05em);
+    font-style: normal;
+    -webkit-text-fill-color: var(--amber);
+    font-variant-emoji: text;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+
+  /* Equalizer signature element */
+  .eq {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    margin: 22px 0 0;
+  }
+
+  .eq span {
+    width: 3px;
+    background: var(--amber);
+    opacity: 0.55;
+    border-radius: 1px;
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+
+  .eq span:nth-child(1) { height: 30%; animation-delay: -1.2s; }
+  .eq span:nth-child(2) { height: 65%; animation-delay: -0.9s; }
+  .eq span:nth-child(3) { height: 45%; animation-delay: -0.6s; }
+  .eq span:nth-child(4) { height: 90%; animation-delay: -1.5s; }
+  .eq span:nth-child(5) { height: 55%; animation-delay: -0.3s; }
+  .eq span:nth-child(6) { height: 75%; animation-delay: -1.0s; }
+  .eq span:nth-child(7) { height: 35%; animation-delay: -0.4s; }
+
+  @keyframes bounce {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+    50% { transform: scaleY(1); opacity: 0.85; }
+  }
+
+  /* Platform list */
+  .tracklist {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .track {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--cream);
+    position: relative;
+    transition: padding-left 0.25s ease, background 0.25s ease;
+  }
+
+  .track:hover, .track:focus-visible {
+    padding-left: 12px;
+    background: rgba(217, 142, 60, 0.05);
+    outline: none;
+  }
+
+  .track:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--amber);
+  }
+
+  .track-index {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--cream-dim);
+    width: 20px;
+    flex-shrink: 0;
+  }
+
+  .track-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+  }
+
+  .track-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .track-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .track-name {
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  .track-sub {
+    font-size: 12px;
+    color: var(--cream-dim);
+    margin-top: 2px;
+  }
+
+  .track-arrow {
+    font-size: 18px;
+    color: var(--cream-dim);
+    transition: transform 0.25s ease, color 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .track:hover .track-arrow {
+    transform: translateX(3px);
+    color: var(--amber);
+  }
+
+  /* per-platform accent on hover */
+  .track[data-platform="soundcloud"]:hover .track-icon { border-color: #FF7700; }
+  .track[data-platform="audiomack"]:hover .track-icon { border-color: var(--amber); }
+  .track[data-platform="youtube"]:hover .track-icon { border-color: #FF3B3B; }
+
+  .footer-note {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--cream-dim);
+    text-transform: uppercase;
+  }
+
+  .footer-note span {
+    color: var(--amber);
+  }
+</style>
+</head>
+<body>
+
+  <div class="sleeve">
+    <div class="label">
+      <div class="reel-mark">Now Playing</div>
+      <h1 class="title">TM<span class="glyph">♑</span></h1>
+      <div class="subtitle">Independent Artist</div>
+      <div class="eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <nav class="tracklist" aria-label="Listen on">
+      <a class="track" data-platform="youtube" href="https://youtu.be/JQMHf8QjvHQ?si=bmtzPxUgiKL77Nfw" target="_blank" rel="noopener">
+        <span class="track-index">01</span>
+        <span class="track-icon">
+          <svg viewBox="0 0 24 24" fill="#FF3B3B"><path d="M23.5 6.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.9 2.6 12 2.6 12 2.6h0s-4.9 0-8.2.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.2 8.1.2 10v1.9c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8.1.3 8.1.3s4.9 0 8.2-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V10c0-1.9-.2-3.8-.2-3.8zM9.7 14.6V7.4l6.5 3.6-6.5 3.6z"/></svg>
+        </span>
+        <span class="track-body">
+          <span class="track-name">YouTube</span>
+          <span class="track-sub">Videos & visualizers</span>
+        </span>
+        <span class="track-arrow">→</span>
+      </a>
+
+      <a class="track" data-platform="audiomack" href="https://audiomack.com/tm-capricorn/song/i-thought-i-waz-done-freestyle?share-user-id=31660206" target="_blank" rel="noopener">
+        <span class="track-index">02</span>
+        <span class="track-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFA200" stroke-width="2" stroke-linecap="round"><path d="M3 12h2l2-6 3 12 3-9 2 6h2"/></svg>
+        </span>
+        <span class="track-body">
+          <span class="track-name">Audiomack</span>
+          <span class="track-sub">Streams & downloads</span>
+        </span>
+        <span class="track-arrow">→</span>
+      </a>
+    </nav>
+
+    <div class="footer-note">Vosloorus <span>·</span> Independent</div>
+  </div>
+
+</body>
+</html>
